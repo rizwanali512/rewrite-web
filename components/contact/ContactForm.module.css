@@ -1,0 +1,26 @@
+.form { position: relative; display: flex; flex-direction: column; gap: 20px; }
+.pair { display: flex; gap: 16px; flex-wrap: wrap; }
+.field { flex: 1 1 200px; min-width: 0; }
+.field, .message { display: flex; flex-direction: column; gap: 8px; }
+.form label, .topic > span { font-size: 14px; font-weight: 600; color: #1F1F24; }
+.field input, .message textarea { width: 100%; box-sizing: border-box; border-radius: 15px; border: 1.5px solid #E1E3E8; background: #FFFFFF; font-family: inherit; font-size: 16px; color: #1F1F24; }
+.field input { height: 54px; padding: 0 16px; }
+.message textarea { padding: 14px 16px; line-height: 1.55; resize: vertical; }
+.trap { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.topic { display: flex; flex-direction: column; gap: 10px; }
+.topic > div { display: flex; gap: 8px; flex-wrap: wrap; }
+.topic button { height: 44px; padding: 0 18px; border: 0; border-radius: 13px; font-size: 15px; font-weight: 600; transition: background .2s; background: #F2F2F4; color: #1F1F24; }
+.topic button[aria-pressed="true"] { background: #1F1F24; color: #FFFFFF; }
+.foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.foot > span { font-size: 13px; color: #6B7380; }
+.submit { height: 58px; padding: 0 30px; border: 0; border-radius: 16px; background: #1F1F24; color: #FFFFFF; display: flex; align-items: center; gap: 10px; font-size: 17px; }
+.submit:disabled { cursor: progress; opacity: 0.8; }
+.error { margin: 0; padding: 14px 16px; border-radius: 14px; background: #FFF0F3; font-size: 15px; line-height: 1.5; color: #B4173F; }
+
+.sent { min-height: 420px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 16px; }
+.tick { width: 72px; height: 72px; border-radius: 36px; background: #1E8E3E; display: flex; align-items: center; justify-content: center; }
+.sent h2 { margin: 0; font-family: var(--head); font-size: 34px; font-weight: 800; }
+.sent p { margin: 0; max-width: 360px; font-size: 16px; line-height: 1.55; color: #6B7380; }
+.sent button { height: 48px; padding: 0 20px; border: 0; border-radius: 14px; background: #F2F2F4; font-size: 15px; font-weight: 600; color: #1F1F24; }
+
+@media (max-width: 480px) { .submit { width: 100%; justify-content: center; } }

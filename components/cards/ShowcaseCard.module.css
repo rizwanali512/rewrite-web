@@ -1,0 +1,16 @@
+/* Content-box, as in the design: 460px plus the 26px top padding. */
+.card { position: relative; overflow: hidden; min-width: 0; height: 460px; border-radius: 26px; padding: 26px 26px 0; }
+.figure { position: relative; z-index: 2; margin: 0; font-family: var(--head); font-size: 68px; line-height: 1; font-weight: 600; letter-spacing: -0.04em; color: #1F1F24; }
+.suffix { font-size: 0.42em; font-weight: 600; margin-left: 6px; letter-spacing: -0.01em; white-space: normal; }
+.text { position: relative; z-index: 2; margin: 12px 0 0; max-width: 260px; font-size: 14px; line-height: 1.5; color: var(--body-on-pastel); }
+.art { position: absolute; left: 0; right: 0; bottom: 0; top: 150px; display: flex; align-items: center; justify-content: center; }
+.arrow { position: absolute; left: 22px; bottom: 22px; width: 44px; height: 44px; border-radius: 22px; background: #FFFFFF; color: #14141A; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 24px -10px rgba(20,20,40,0.35); z-index: 2; }
+.dark .figure { color: #FFFFFF; }
+.dark .text { color: #C9CBD3; }
+
+@media (max-width: 600px) {
+  .card { height: 374px; }
+  .figure { font-size: 56px; }
+  .art { top: 130px; }
+  .fit { transform: scale(0.88); }
+}

@@ -1,0 +1,4 @@
+.hero > * { position: relative; }
+.hero > :first-child, .hero > :nth-child(2) { position: absolute; }
+.h1 { font-size: clamp(42px, 6vw, 80px); }
+.cta { margin-top: 32px; }

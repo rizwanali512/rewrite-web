@@ -1,0 +1,17 @@
+.section { max-width: 960px; margin: 0 auto; padding: 110px 24px 40px; }
+.title { text-align: center; margin-bottom: 36px; }
+/* A real table for screen readers, laid out as the design's flex rows. */
+.frame { border: 1.5px solid #ECEDF1; border-radius: 28px; overflow: hidden; background: #FFFFFF; }
+.frame table, .frame thead, .frame tbody { display: block; }
+.frame tr { display: flex; align-items: center; gap: 12px; padding: 16px 24px; border-top: 1px solid #ECEDF1; }
+.frame thead tr { padding: 18px 24px; background: #F7F7F9; border-top: 0; }
+.frame th, .frame td { display: block; flex: 1 1 25%; min-width: 0; padding: 0; text-align: center; font-weight: 400; }
+.frame th:first-child { flex-basis: 50%; text-align: left; }
+.frame thead th { font-family: var(--head); font-size: 18px; font-weight: 800; }
+.frame thead th:first-child { font-family: var(--text); font-size: 13px; font-weight: 700; letter-spacing: 0.05em; color: #6B7380; }
+.frame tbody th { font-size: 15px; color: #374151; }
+.frame .value { font-size: 15px; font-weight: 600; }
+.mark { position: relative; display: flex; justify-content: center; }
+
+@media (max-width: 760px) { .section { padding-top: 84px; } }
+@media (max-width: 480px) { .section { padding-left: 18px; padding-right: 18px; } .frame tr, .frame thead tr { padding-left: 16px; padding-right: 16px; gap: 8px; } .frame tbody th, .frame .value { font-size: 14px; } }

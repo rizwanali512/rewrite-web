@@ -1,0 +1,25 @@
+.section { max-width: 1240px; margin: 0 auto; padding: 80px 24px 110px; }
+.card { position: relative; border-radius: 40px; overflow: hidden; background: #1F1F24; color: #FFFFFF; padding: 56px; display: flex; gap: 40px; flex-wrap: wrap; align-items: center; }
+.blob { width: 380px; height: 380px; background: #5B3BF5; top: -180px; left: -60px; opacity: 0.55; }
+.copy { position: relative; flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+.copy p { margin: 0; font-size: 17px; line-height: 1.6; color: #C9CBD3; }
+.soon { background: #5B3BF5; }
+.title { color: #FFFFFF; font-size: clamp(30px, 3.6vw, 46px); }
+.form { position: relative; flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+.platforms { display: flex; gap: 8px; }
+.platforms button { height: 42px; padding: 0 18px; border-radius: 12px; font-size: 14px; font-weight: 600; transition: background .2s; border: 1.5px solid #3A3A42; background: transparent; color: #FFFFFF; }
+.platforms button[aria-pressed="true"] { border-color: #FFFFFF; background: #FFFFFF; color: #1F1F24; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; }
+.row input { flex: 1 1 220px; min-width: 0; height: 56px; box-sizing: border-box; border-radius: 15px; border: 1.5px solid #3A3A42; background: #2A2A30; color: #FFFFFF; padding: 0 18px; font-family: inherit; font-size: 16px; }
+.submit { height: 56px; padding: 0 24px; border: 0; border-radius: 15px; background: #FFFFFF; color: #1F1F24; font-size: 17px; }
+.submit:disabled { cursor: progress; opacity: 0.8; }
+.joined { height: 56px; border-radius: 15px; background: #1A7F37; display: flex; align-items: center; gap: 10px; padding: 0 18px; font-size: 16px; font-weight: 600; }
+.error { margin: 0; font-size: 15px; line-height: 1.5; color: #FFB3C7; }
+
+@media (max-width: 1024px), (pointer: coarse) { .platforms button { height: 44px; } }
+@media (max-width: 760px) {
+  .section { padding: 60px 18px 84px; }
+  .card { padding: 32px 24px; border-radius: 32px; gap: 28px; }
+  .copy, .form { flex-basis: 100%; }
+}
+@media (max-width: 420px) { .submit { flex: 1 1 100%; } .joined { height: auto; min-height: 56px; } }

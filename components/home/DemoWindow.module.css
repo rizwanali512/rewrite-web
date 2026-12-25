@@ -1,0 +1,156 @@
+.demo { position: relative; width: 100%; max-width: 1080px; margin-top: 70px; text-align: left; }
+.halo { position: absolute; inset: 40px 6% -40px; background: var(--brand-grad); filter: blur(90px); opacity: 0.22; border-radius: 40px; animation: glow 8s ease-in-out infinite; }
+.tabs { position: relative; display: flex; justify-content: center; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
+.tabs span { padding: 8px 16px; border-radius: 999px; font-size: 13px; font-weight: 600; transition: all .35s; background: rgba(255,255,255,0.8); color: #4B5160; border: 1px solid rgba(91,59,245,0.12); }
+.tabs span[data-on="true"] { background: var(--brand-grad); color: #FFFFFF; border: 0; box-shadow: 0 10px 24px -10px rgba(91,59,245,0.7); }
+
+.window { position: relative; border-radius: 24px 24px 0 0; background: #FFFFFF; border: 1px solid rgba(20,20,40,0.08); border-bottom: 0; box-shadow: 0 50px 120px -50px rgba(60,40,160,0.40), 0 2px 10px rgba(20,20,40,0.04); overflow: hidden; }
+.titlebar { height: 52px; background: #FAFAFC; display: flex; align-items: center; gap: 8px; padding: 0 22px; border-bottom: 1px solid rgba(20,20,40,0.06); }
+.titlebar > span { width: 12px; height: 12px; border-radius: 6px; }
+.titlebar > .title { flex: 1; width: auto; height: auto; text-align: center; font-size: 13px; font-weight: 600; color: #4B5160; }
+.titlebar > .titleEnd { width: 52px; height: auto; }
+/* All three apps share one grid cell, so the window never changes height between them. */
+.views { display: grid; }
+.view { grid-area: 1 / 1; min-width: 0; display: flex; min-height: 600px; visibility: hidden; }
+.view[data-on="true"] { visibility: visible; }
+.pane { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.white { background: #FFFFFF; }
+.fill { flex: 1; }
+.avatar { flex-shrink: 0; border-radius: 50%; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.tool { width: 30px; height: 30px; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #6B7380; }
+.ready { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: rgba(91,59,245,0.08); color: #4A2FD6; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.rowText { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.rowText > span:first-child { font-weight: 600; color: #1F1F24; }
+.rowText > span:last-child { font-size: 12px; color: #6B7380; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Mail */
+.mailSide { width: 270px; flex-shrink: 0; padding: 18px 14px; background: #FAFAFC; border-right: 1px solid rgba(20,20,40,0.06); display: flex; flex-direction: column; gap: 6px; }
+.search { height: 38px; border-radius: 12px; background: #FFFFFF; border: 1px solid #ECE6FF; display: flex; align-items: center; gap: 8px; padding: 0 12px; margin-bottom: 10px; color: #8E93A0; font-size: 13px; }
+.inbox { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: #6B7380; padding: 4px 10px; }
+.mailRow { display: flex; gap: 10px; align-items: center; padding: 10px; border-radius: 14px; border: 1px solid transparent; }
+.mailRow .rowText > span:first-child { font-size: 13px; }
+.inbox + .mailRow { background: #FFFFFF; box-shadow: 0 10px 24px -14px rgba(60,40,160,0.35); border-color: #ECE6FF; }
+.mailBar { display: flex; align-items: center; gap: 4px; padding: 10px 28px; border-bottom: 1px solid #F1EEFA; }
+.fields { padding: 18px 40px 0; display: flex; flex-direction: column; gap: 12px; font-size: 14px; color: #6B7380; }
+.to, .subject { padding-bottom: 12px; border-bottom: 1px solid #F1EEFA; }
+.to { display: flex; align-items: center; gap: 10px; }
+.to > span { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px 4px 4px; border-radius: 999px; background: #F4F1FF; color: #1F1F24; font-weight: 500; }
+.to > span > span { width: 24px; height: 24px; border-radius: 12px; background: var(--brand-grad); }
+.subject > span { color: #1F1F24; font-weight: 600; margin-left: 6px; }
+.letter { flex: 1; padding: 26px 40px; font-size: 18px; line-height: 1.7; display: flex; flex-direction: column; gap: 14px; }
+.mailDraft { max-width: 460px; min-height: 92px; }
+.sign { color: #6B7380; font-size: 15px; }
+.sendRow { display: flex; align-items: center; gap: 10px; padding: 16px 40px 22px; }
+.sendRow > span { height: 42px; padding: 0 22px; border-radius: 12px; background: #14141A; color: #FFFFFF; font-size: 14px; font-weight: 700; display: inline-flex; align-items: center; gap: 8px; }
+
+/* Team chat */
+.chatSide { width: 240px; flex-shrink: 0; padding: 18px 12px; background: #1B1830; display: flex; flex-direction: column; gap: 4px; }
+.space { font-family: var(--head); font-size: 17px; font-weight: 800; color: #FFFFFF; padding: 4px 12px 14px; }
+.label { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: #8F89B8; padding: 4px 12px; }
+.labelDm { padding-top: 14px; }
+.channel { padding: 7px 12px; border-radius: 8px; font-size: 14px; color: #B9B4D6; }
+.current { background: rgba(255,255,255,0.16); color: #FFFFFF; font-weight: 600; }
+.unread { color: #FFFFFF; font-weight: 600; }
+.dm { display: flex; align-items: center; gap: 8px; padding: 6px 12px; font-size: 14px; color: #B9B4D6; }
+.chatBar { display: flex; align-items: center; gap: 10px; padding: 14px 28px; border-bottom: 1px solid #F1EEFA; }
+.chatName { font-size: 16px; font-weight: 800; }
+.members { font-size: 13px; color: #8E93A0; }
+.posts { flex: 1; padding: 18px 28px; display: flex; flex-direction: column; justify-content: flex-end; }
+.post { display: flex; gap: 12px; padding: 8px 0; }
+.post > div { display: flex; flex-direction: column; gap: 3px; }
+.postName { font-size: 14px; }
+.postName b { font-weight: 700; color: #1F1F24; }
+.postName span { color: #8E93A0; font-size: 12px; }
+.postText { font-size: 15px; line-height: 1.55; color: #374151; }
+.composer { padding: 0 28px 24px; }
+.composer > div { border: 1.5px solid #E6E0FF; border-radius: 16px; background: #FFFFFF; box-shadow: 0 10px 30px -18px rgba(60,40,160,0.35); }
+.chatDraft { padding: 14px 16px; font-size: 16px; line-height: 1.6; min-height: 52px; }
+.chatTools { display: flex; align-items: center; gap: 2px; padding: 6px 8px; border-top: 1px solid #F1EEFA; }
+.chatSend { width: 34px; height: 34px; border-radius: 9px; background: #1E8E3E; color: #FFFFFF; display: flex; align-items: center; justify-content: center; }
+
+/* Messages */
+.msgSide { width: 270px; flex-shrink: 0; padding: 14px 10px; background: #FFFFFF; border-right: 1px solid #EEF1EF; display: flex; flex-direction: column; gap: 4px; }
+.chats { font-family: var(--head); font-size: 20px; font-weight: 800; padding: 6px 12px 12px; }
+.msgRow { display: flex; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 12px; }
+.msgRow .rowText > span:first-child { font-size: 14px; }
+.chats + .msgRow { background: #F0FAF4; }
+.msgPane { background: radial-gradient(circle at 20% 20%, rgba(14,159,110,0.06), transparent 40%), #F4F6F2; }
+.msgBar { display: flex; align-items: center; gap: 12px; padding: 12px 24px; background: #FFFFFF; border-bottom: 1px solid #EEF1EF; }
+.contact { display: flex; flex-direction: column; }
+.contact > span:first-child { font-size: 15px; font-weight: 700; }
+.contact > span:last-child { font-size: 12px; color: #0E9F6E; }
+.bubbles { flex: 1; padding: 20px 28px; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; }
+.theirs, .mine { max-width: 70%; padding: 10px 14px; font-size: 15px; line-height: 1.5; color: #1F1F24; box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
+.theirs { align-self: flex-start; background: #FFFFFF; border-radius: 16px 16px 16px 4px; }
+.mine { align-self: flex-end; background: #D9F7E3; border-radius: 16px 16px 4px 16px; }
+.theirs span, .mine span { display: block; text-align: right; font-size: 11px; color: #6B7380; margin-top: 2px; }
+.msgInput { display: flex; align-items: center; gap: 10px; padding: 12px 20px 20px; }
+.msgInput > div { flex: 1; display: flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 24px; background: #FFFFFF; box-shadow: 0 6px 20px -12px rgba(0,0,0,0.25); font-size: 15px; line-height: 1.55; min-height: 28px; }
+.msgDraft { flex: 1; }
+.msgSend { width: 46px; height: 46px; flex-shrink: 0; border-radius: 23px; background: #0E9F6E; color: #FFFFFF; display: flex; align-items: center; justify-content: center; }
+
+/* Draft states */
+.selected { background: #E4DDFF; box-shadow: 0 0 0 3px #E4DDFF; border-radius: 3px; }
+.replaced { background: #DDF5E5; box-shadow: 0 0 0 3px #DDF5E5; border-radius: 3px; }
+.pointer { display: inline-block; vertical-align: -6px; margin-left: 4px; filter: drop-shadow(0 2px 3px rgba(0,0,0,0.25)); }
+
+/* Shortcut badge */
+.keys { position: absolute; display: flex; align-items: center; gap: 8px; padding: 10px; border-radius: 18px; background: rgba(20,20,26,0.88); backdrop-filter: blur(8px); color: #FFFFFF; box-shadow: 0 20px 40px -10px rgba(0,0,0,0.4); }
+.keys[data-app="0"] { left: 320px; top: 450px; }
+.keys[data-app="1"] { left: 280px; top: 500px; }
+.keys[data-app="2"] { left: 300px; top: 520px; }
+.keys span { padding: 10px 14px; border-radius: 10px; background: #2E2E38; font-family: var(--head); font-weight: 800; }
+.keys span:last-child { padding: 10px 26px; background: var(--brand-grad); }
+
+/* Rewrite panel */
+.panel { position: absolute; top: 160px; right: 3%; width: min(440px, 92%); background: #FFFFFF; border-radius: 26px; box-shadow: 0 50px 90px -24px rgba(50,30,150,0.5); overflow: hidden; }
+.panel[data-open="false"] { display: none; }
+.panelHead { padding: 14px 16px; background: linear-gradient(115deg, #E6DFFF 0%, #F1E9FF 50%, #FFE3F2 100%); display: flex; align-items: center; gap: 10px; }
+.panelName { font-family: var(--head); font-size: 17px; font-weight: 800; }
+.badge { align-self: flex-start; padding: 2px 8px; border-radius: 999px; font-size: 8px; font-weight: 700; letter-spacing: 0.04em; color: #FFFFFF; }
+.panelHead .badge { align-self: center; }
+.tones { padding: 12px 14px 0; display: flex; gap: 6px; flex-wrap: wrap; }
+.tones span { padding: 7px 12px; border-radius: 10px; font-size: 12px; font-weight: 600; transition: all .3s; background: #F2F2F4; color: #1F1F24; }
+.tones span[data-on="true"] { background: #1F1F24; color: #FFFFFF; }
+.panelBody { padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; min-height: 236px; }
+.version { border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 5px; border: 1.5px solid #EEEAFB; background: #FFFFFF; }
+.version:first-child { border-color: #5B3BF5; background: #FBFAFF; }
+.versionText { font-size: 13px; line-height: 1.45; }
+.skeleton { border: 1.5px solid #EEEAFB; border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+.panelFoot { padding: 0 14px 14px; display: flex; justify-content: flex-end; gap: 8px; }
+.copy { padding: 9px 14px; border-radius: 10px; background: #F2F2F4; font-size: 12px; font-weight: 600; }
+.replace { padding: 9px 16px; border-radius: 10px; color: #FFFFFF; font-size: 12px; font-weight: 700; transition: transform .2s, box-shadow .2s; background: var(--brand-grad); }
+.replace[data-pressed="true"] { transform: scale(0.94); box-shadow: 0 0 0 6px rgba(91,59,245,0.2); }
+
+/* Between the desktop layout and the phone one, the fixed offsets have no sidebar to clear. */
+@media (max-width: 900px) {
+  .keys[data-app] { left: 40px; }
+}
+@media (max-width: 760px) {
+  .demo { display: grid; grid-template-columns: minmax(0, 1fr); margin-top: 48px; }
+  .tabs { grid-area: 1 / 1; }
+  .window { grid-area: 2 / 1; border-radius: 24px; border-bottom: 1px solid rgba(20,20,40,0.08); }
+  .view { min-height: 440px; }
+  .mailBar, .chatBar { padding-left: 14px; padding-right: 14px; }
+  .fields { padding: 14px 18px 0; }
+  .letter { padding: 18px; font-size: 16px; gap: 10px; }
+  .sendRow { padding: 8px 18px 18px; }
+  .posts, .bubbles { padding-left: 14px; padding-right: 14px; }
+  .composer { padding: 0 14px 14px; }
+  .msgBar { padding-left: 14px; padding-right: 14px; }
+  .msgInput { padding: 12px 12px 14px; }
+  .members { display: none; }
+  .keys[data-app] { grid-area: 2 / 1; position: relative; left: auto; top: auto; align-self: end; justify-self: start; margin: 0 0 18px 14px; }
+  /* In the page flow a panel that comes and goes would push the whole page up and down, so it stays:
+     dimmed while idle, full strength while open. */
+  .panelSlot { grid-area: 3 / 1; position: relative; }
+  .panel { position: relative; top: auto; right: auto; width: auto; margin: 14px 10px 28px; box-shadow: 0 24px 40px -24px rgba(50,30,150,0.5); }
+  .panel[data-open="false"] { display: block; animation: none; opacity: 0.9; }
+  .panel[data-open="false"] .skeleton span, .panel[data-open="false"] .version { animation: none; }
+}
+/* Room for the longest text, so the page below doesn't shift as the demo plays. */
+@media (max-width: 760px) { .panelBody { min-height: 262px; box-sizing: border-box; } }
+@media (max-width: 480px) {
+  .view { min-height: 470px; }
+  .panelBody { min-height: 316px; }
+}

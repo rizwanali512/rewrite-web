@@ -1,0 +1,19 @@
+.footer { position: relative; overflow: hidden; background: #0E0E14; color: #A9ADBA; }
+.blob { width: 420px; height: 420px; background: #5B3BF5; opacity: 0.25; top: -240px; left: 10%; }
+.top { position: relative; max-width: 1240px; margin: 0 auto; padding: 72px 24px 40px; display: flex; gap: 48px; flex-wrap: wrap; justify-content: space-between; }
+.about { flex: 1 1 280px; display: flex; flex-direction: column; gap: 14px; max-width: 360px; }
+.about p { margin: 0; font-size: 15px; line-height: 1.6; }
+.brand { display: flex; align-items: center; gap: 8px; }
+.name { font-family: var(--head); font-size: 22px; font-weight: 800; color: #FFFFFF; }
+.cols { display: flex; gap: 56px; flex-wrap: wrap; }
+.col { display: flex; flex-direction: column; gap: 12px; font-size: 15px; }
+.col a { color: #E4E5EA; text-decoration: none; }
+.col a:hover { color: #FFFFFF; }
+.title { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; color: #8E93A0; }
+.bottom { position: relative; max-width: 1240px; margin: 0 auto; padding: 20px 24px 32px; border-top: 1px solid #262630; font-size: 13px; color: #8E93A0; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+@media (max-width: 1024px), (pointer: coarse) {
+  .col { gap: 0; }
+  .col a { display: flex; align-items: center; min-height: 44px; min-width: 44px; }
+  .title { margin-bottom: 6px; }
+}

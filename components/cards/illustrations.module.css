@@ -1,0 +1,33 @@
+.svg { display: block; overflow: visible; }
+.dollar { font-family: var(--head); font-size: 40px; font-weight: 800; fill: #FFFFFF; }
+
+.versions { position: relative; width: 220px; height: 200px; }
+.versions div { position: absolute; width: 170px; height: 104px; border-radius: 20px; padding: 18px; box-sizing: border-box; background: linear-gradient(135deg, rgba(255,255,255,0.92), rgba(255,255,255,0.45)); border: 1px solid rgba(255,255,255,0.9); box-shadow: 0 24px 40px -18px rgba(150,70,40,0.45); backdrop-filter: blur(6px); }
+.versions div:nth-child(1) { left: 6px; top: 20px; transform: rotate(-12deg); }
+.versions div:nth-child(2) { left: 30px; top: 58px; transform: rotate(-3deg); }
+.versions div:nth-child(3) { left: 50px; top: 98px; transform: rotate(7deg); background: var(--brand-grad); border: 0; box-shadow: 0 30px 50px -20px rgba(91,59,245,0.6); backdrop-filter: none; }
+.versions span { display: block; height: 8px; border-radius: 4px; }
+.versions span:first-child { width: 70%; }
+.versions span:last-child { width: 45%; margin-top: 8px; }
+.versions div:nth-child(1) span:first-child { background: #FFB892; }
+.versions div:nth-child(1) span:last-child { background: #FFD6BF; }
+.versions div:nth-child(2) span:first-child { background: #9B5CF6; }
+.versions div:nth-child(2) span:last-child { background: #E2D6FF; }
+.versions div:nth-child(3) span:first-child { background: rgba(255,255,255,0.95); }
+.versions div:nth-child(3) span:last-child { background: rgba(255,255,255,0.6); }
+
+.keys { position: relative; display: flex; flex-direction: column; align-items: center; }
+.keysGlow { position: absolute; width: 260px; height: 120px; top: 70px; background: var(--brand-grad); filter: blur(50px); opacity: 0.55; }
+.space { position: relative; width: 220px; height: 104px; border-radius: 24px; background: linear-gradient(180deg, #2C2C38 0%, #17171E 100%); box-shadow: 0 6px 0 #0A0A0F, inset 0 1px 0 rgba(255,255,255,0.15), 0 30px 50px -20px rgba(91,59,245,0.6); display: flex; align-items: center; justify-content: center; }
+.space span { font-family: var(--head); font-size: 30px; font-weight: 800; }
+.small { display: flex; gap: 10px; margin-top: 16px; }
+.small span { padding: 10px 14px; border-radius: 14px; background: #22222B; color: #FFFFFF; font-family: var(--head); font-weight: 800; box-shadow: 0 4px 0 #0A0A0F; }
+
+.logo { position: relative; }
+.logoGlow { position: absolute; inset: 20px; background: var(--brand-grad); filter: blur(40px); opacity: 0.55; border-radius: 50%; }
+.tile { position: relative; width: 190px; height: 190px; border-radius: 48px; background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(255,255,255,0.55)); border: 1px solid rgba(255,255,255,0.95); box-shadow: 0 30px 60px -24px rgba(91,59,245,0.55); display: flex; align-items: center; justify-content: center; }
+
+.chat { position: relative; width: 250px; height: 190px; }
+.chat div { position: absolute; padding: 14px 16px; font-size: 14px; }
+.chat div:first-child { left: 0; top: 20px; border-radius: 20px 20px 20px 6px; color: #1F1F24; background: linear-gradient(135deg, rgba(255,255,255,0.92), rgba(255,255,255,0.45)); border: 1px solid rgba(255,255,255,0.9); box-shadow: 0 24px 40px -18px rgba(30,120,110,0.45); backdrop-filter: blur(6px); }
+.chat div:last-child { right: 0; top: 92px; max-width: 200px; border-radius: 20px 20px 6px 20px; font-weight: 500; color: #FFFFFF; background: var(--brand-grad); box-shadow: 0 24px 40px -18px rgba(91,59,245,0.6); }

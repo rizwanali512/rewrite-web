@@ -1,0 +1,18 @@
+.section { max-width: 1100px; }
+.sub { margin: 0; font-size: 18px; color: #6B7380; }
+.plans { margin-top: 48px; display: flex; gap: 20px; flex-wrap: wrap; }
+.plan { flex: 1 1 320px; min-width: 0; padding: 34px; display: flex; flex-direction: column; gap: 16px; }
+.plan > * { position: relative; }
+.free { border-radius: 28px; border: 1px solid var(--line); background: #FFFFFF; }
+.pro { border-radius: 32px; background: #0E0E14; color: #FFFFFF; overflow: hidden; }
+.plan > .blob { position: absolute; width: 280px; height: 280px; background: #7B5CF6; opacity: 0.55; top: -150px; right: -90px; }
+.name { margin: 0; display: flex; align-items: center; gap: 10px; font-family: var(--head); font-size: 24px; font-weight: 800; }
+.popular { font-family: var(--text); background: var(--brand-grad); }
+.price { margin: 0; display: flex; align-items: baseline; gap: 6px; }
+.price span:first-child { font-family: var(--head); font-size: 56px; font-weight: 900; letter-spacing: -0.03em; }
+.price span:last-child { color: #6B7380; }
+.pro .price span:last-child { color: #C9CBD3; }
+.cta { margin-top: auto; height: 54px; border-radius: 15px; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 17px; }
+.ctaFree { background: #FFFFFF; border: 1px solid #E6E0FF; }
+
+@media (max-width: 480px) { .plan { padding: 26px; flex-basis: 260px; } }

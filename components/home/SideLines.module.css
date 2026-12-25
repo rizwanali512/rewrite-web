@@ -1,0 +1,4 @@
+.area { position: absolute; left: 0; right: 0; top: 0; pointer-events: none; }
+.left, .right { --h: calc(var(--first) + var(--i) * 18px); width: calc(60px + var(--i) * 10px); height: var(--h); margin-top: calc(var(--h) / -2); animation-delay: calc(var(--i) * 0.25s); }
+.left { left: 0; border: 2.5px solid rgba(123,92,246,0.38); border-left: 0; border-radius: 0 80% 80% 0; transform-origin: left center; }
+.right { right: 0; border: 2.5px solid rgba(255,138,200,0.45); border-right: 0; border-radius: 80% 0 0 80%; transform-origin: right center; }

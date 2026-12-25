@@ -1,0 +1,12 @@
+.cards { flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+.card { position: relative; overflow: hidden; border-radius: 26px; padding: 24px 24px 26px; display: flex; flex-direction: column; gap: 10px; min-height: 190px; }
+.arrow { position: absolute; right: 20px; top: 20px; width: 44px; height: 44px; border-radius: 22px; background: #FFFFFF; color: #14141A; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 24px -10px rgba(20,20,40,0.35); z-index: 2; }
+.icon { width: 52px; height: 52px; border-radius: 26px; background: #1F1F24; display: flex; align-items: center; justify-content: center; box-shadow: 0 14px 26px -14px rgba(20,20,40,0.6); }
+.title { margin: 14px 0 0; font-family: var(--head); font-size: 26px; font-weight: 600; letter-spacing: -0.02em; color: #1F1F24; }
+.text { margin: 0; font-size: 15px; line-height: 1.55; color: #3A3F4B; max-width: 300px; }
+.link { font-size: 15px; font-weight: 600; color: #1F1F24; }
+
+@media (max-width: 1024px), (pointer: coarse) {
+  .card { padding-bottom: 14px; }
+  .link { display: flex; align-items: center; min-height: 44px; margin-top: -6px; overflow-wrap: anywhere; }
+}

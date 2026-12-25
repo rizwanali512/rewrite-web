@@ -1,0 +1,27 @@
+/* The lane the puppy walks along: the full width, letting clicks through. 100cqw below is its width. */
+.pup { position: fixed; left: 22px; right: 22px; bottom: 18px; z-index: 60; container-type: inline-size; display: flex; flex-direction: column; align-items: flex-end; gap: 2px; pointer-events: none; }
+.bubble { position: relative; width: 256px; height: 40px; box-sizing: border-box; background: #FFFFFF; border: 2px solid #1F1F24; box-shadow: 4px 4px 0 #1F1F24; font-family: var(--font-mono), monospace; font-size: 12.5px; line-height: 18px; color: #1F1F24; margin-right: 30px; transition: opacity .2s; }
+.block { display: inline-block; width: 0.6em; height: 1em; margin-left: 3px; vertical-align: -2px; background: #1F1F24; animation: blink 1s steps(1) infinite; }
+.tail { position: absolute; right: 34px; bottom: -10px; width: 10px; height: 10px; background: #FFFFFF; border-right: 2px solid #1F1F24; border-bottom: 2px solid #1F1F24; transform: skewX(-30deg); }
+.dog { display: block; overflow: visible; }
+.walker { width: 170px; height: 170px; pointer-events: auto; transition: transform 0s cubic-bezier(.35,.1,.65,.9); }
+.dog { transition: transform .25s; }
+
+/* Left corner: everything mirrored except the bubble's text. */
+.pup[data-side="left"] .walker { transform: translateX(calc(170px - 100cqw)); }
+.pup[data-side="left"] .bubble { transform: translateX(calc(316px - 100cqw)); }
+.pup[data-side="left"] .tail { right: auto; left: 34px; border-right: 0; border-left: 2px solid #1F1F24; transform: skewX(30deg); }
+
+/* It faces the way it walks, and into the page while standing. The drawing itself faces left. */
+.pup[data-side="left"][data-walking="false"] .dog,
+.pup[data-side="right"][data-walking="true"] .dog { transform: scaleX(-1); }
+
+.pup[data-walking="true"] .walker { pointer-events: none; will-change: transform; }
+.pup[data-walking="true"] .bubble { opacity: 0; }
+.pup[data-walking="true"] :global(.jump) { animation: trot .4s ease-in-out infinite; }
+.pup[data-walking="true"] :global(.shd) { animation: none; }
+.legA, .legB { transform-box: fill-box; transform-origin: 50% 0; }
+.pup[data-walking="true"] .legA { animation: step .4s ease-in-out infinite alternate; }
+.pup[data-walking="true"] .legB { animation: step .4s ease-in-out infinite alternate-reverse; }
+@keyframes trot { 50% { transform: translateY(-4px); } }
+@keyframes step { from { transform: rotate(-24deg); } to { transform: rotate(24deg); } }

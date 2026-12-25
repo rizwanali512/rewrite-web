@@ -1,0 +1,13 @@
+.hero { padding-bottom: 200px; }
+.blobA { width: 400px; height: 400px; background: #7B5CF6; top: -160px; left: 8%; }
+.blobB { width: 340px; height: 340px; background: #FF8AC8; bottom: -100px; right: 6%; animation-delay: -7s; }
+.tag { position: relative; }
+.h1 { font-size: clamp(44px, 6.4vw, 86px); }
+.lead { max-width: 520px; }
+.body { position: relative; max-width: 1140px; margin: -160px auto 0; padding: 0 24px 110px; display: flex; gap: 24px; flex-wrap: wrap; align-items: flex-start; }
+.card { flex: 1 1 520px; min-width: 0; background: #FFFFFF; border-radius: 36px; padding: 36px; box-shadow: 0 30px 70px -30px rgba(40,40,90,0.4); }
+
+@media (max-width: 760px) {
+  .body { padding: 0 18px 84px; gap: 16px; }
+  .card { flex-basis: 100%; padding: 24px; border-radius: 30px; box-sizing: border-box; }
+}
