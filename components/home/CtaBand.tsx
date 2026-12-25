@@ -1,7 +1,6 @@
-import Link from "@/components/Link";
 import Icon from "@/components/Icon";
 import Logo from "@/components/Logo";
-import { ROUTES } from "@/lib/config";
+import { DOWNLOAD } from "@/lib/config";
 import s from "./CtaBand.module.css";
 
 export default function CtaBand() {
@@ -19,10 +18,10 @@ export default function CtaBand() {
         <span className="grad">one shortcut away.</span>
       </h2>
       <p className={`reveal ${s.sub}`}>Free to start. Set up in under a minute.</p>
-      <Link href={ROUTES.download} className={`btn btn-lg btn-brand reveal ${s.cta}`}>
+      <a href={DOWNLOAD.mac} className={`btn btn-lg btn-brand reveal ${s.cta}`}>
         <Icon name="download" />
         Download for Mac
-      </Link>
+      </a>
     </section>
   );
 }

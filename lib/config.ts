@@ -25,13 +25,15 @@ export const LEGAL_NAME: string = "Rizwan Ali";
 /** mailto: link for a real address; a bare "mailto:" (as in the design) while it is still a placeholder. */
 export const mailto = (email: string) => (email.includes("@") ? `mailto:${email}` : "mailto:");
 
+const RELEASES = "https://github.com/rizwanali512/rewrite-releases/releases/latest";
+
 export const DOWNLOAD = {
   version: "0.1.0",
-  // TODO: set the oldest macOS version the app supports, e.g. "12".
-  minMacOS: "[MIN VERSION]",
-  appleSilicon: `${SITE_URL}/downloads/Rewrite_0.1.0_aarch64.dmg`,
-  // TODO: there is no Intel build yet. While this is empty the Intel button is shown but disabled.
-  intel: "" as string,
+  minMacOS: "11",
+  /** One file for Apple Silicon and Intel. Always points at the newest release, so only `version` changes. */
+  mac: `${RELEASES}/download/Rewrite-universal.dmg`,
+  /** The release page, which lists the file's SHA-256 checksum. */
+  checksum: RELEASES,
 } as const;
 
 export const ROUTES = {

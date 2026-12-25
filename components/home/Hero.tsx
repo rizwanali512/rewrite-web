@@ -1,6 +1,6 @@
 import Link from "@/components/Link";
 import Icon, { Check } from "@/components/Icon";
-import { ROUTES } from "@/lib/config";
+import { DOWNLOAD, ROUTES } from "@/lib/config";
 import DemoWindow from "./DemoWindow";
 import SideLines from "./SideLines";
 import s from "./Hero.module.css";
@@ -63,10 +63,10 @@ export default function Hero() {
           on your Mac.
         </p>
         <div className={`rise d3 ${s.actions}`}>
-          <Link href={ROUTES.download} className="btn btn-lg btn-brand">
+          <a href={DOWNLOAD.mac} className="btn btn-lg btn-brand">
             <Icon name="download" />
             Download for Mac
-          </Link>
+          </a>
           <Link href={ROUTES.pricing} className={`btn btn-lg ${s.secondary}`}>
             See pricing
             <Icon name="arrow" />

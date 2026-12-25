@@ -14,7 +14,6 @@ export const metadata = pageMetadata(
 );
 
 export default function Download() {
-  const intel = "Download for Intel Mac";
   return (
     <>
       <section className={`page-hero ${s.hero}`}>
@@ -39,25 +38,18 @@ export default function Download() {
               <Logo size={56} variant="icon" />
               <span>
                 <span className={s.name}>Rewrite for macOS</span>
-                <span className={s.version}>
-                  Version {DOWNLOAD.version} · macOS {DOWNLOAD.minMacOS} or later
-                </span>
               </span>
             </div>
-            <a className={`btn ${s.silicon}`} href={DOWNLOAD.appleSilicon}>
+            <a className={`btn ${s.mac}`} href={DOWNLOAD.mac}>
               <Icon name="laptop" size={20} weight={2.2} />
-              Download for Apple silicon
+              Download for Mac
             </a>
-            {DOWNLOAD.intel ? (
-              <a className={`btn ${s.intel}`} href={DOWNLOAD.intel}>
-                {intel}
-              </a>
-            ) : (
-              <button type="button" className={`btn ${s.intel}`} disabled>
-                {intel}
-              </button>
-            )}
-            <p className={s.hint}>Not sure? Apple menu <span className={s.sys}>→</span> About This Mac. &quot;Chip: Apple M…&quot; means Apple silicon.</p>
+            <div className={s.meta}>
+              <p>
+                Version {DOWNLOAD.version} · macOS {DOWNLOAD.minMacOS}+ · Apple Silicon &amp; Intel
+              </p>
+              <a href={DOWNLOAD.checksum}>SHA-256</a>
+            </div>
           </div>
         </div>
       </section>
