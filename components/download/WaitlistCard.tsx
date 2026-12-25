@@ -19,7 +19,11 @@ export default function WaitlistCard() {
     const email = String(new FormData(e.currentTarget).get("email"));
     setStatus("sending");
     try {
-      await postJson("/v1/waitlist", { email, platform: platform.toLowerCase() });
+      await postJson(
+        "/v1/waitlist",
+        { email, platform: platform.toLowerCase() },
+        "Couldn’t add you to the list. Please try again, or email us.",
+      );
       setStatus("sent");
     } catch (err) {
       setError((err as Error).message);

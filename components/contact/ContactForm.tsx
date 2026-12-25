@@ -18,7 +18,12 @@ export default function ContactForm() {
     const fields = Object.fromEntries(new FormData(e.currentTarget));
     setStatus("sending");
     try {
-      await postJson("/v1/contact", { ...fields, topic });
+      // The API takes lowercase topics; the chips show them capitalised.
+      await postJson(
+        "/v1/contact",
+        { ...fields, topic: topic.toLowerCase() },
+        "Couldn’t send your message. Please try again, or email us.",
+      );
       setStatus("sent");
     } catch (err) {
       setError((err as Error).message);
