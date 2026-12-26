@@ -1,4 +1,5 @@
 import Icon from "@/components/Icon";
+import ModKey from "@/components/ModKey";
 import s from "./HowItWorks.module.css";
 
 export default function HowItWorks() {
@@ -24,7 +25,7 @@ export default function HowItWorks() {
         </li>
         <li className={`reveal scard ${s.step}`} style={{ background: "var(--pinkblue)" }}>
           <div className={`${s.visual} ${s.keys}`} aria-hidden="true">
-            <span className="key">Cmd</span>
+            <span className="key"><ModKey /></span>
             <span className="key">Shift</span>
             <span className="key">Space</span>
           </div>

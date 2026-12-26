@@ -8,7 +8,7 @@ interface Props {
   background: string;
   figure: string;
   suffix?: string;
-  text: string;
+  text: ReactNode;
   href: string;
   /** Accessible name of the arrow button. */
   label: string;

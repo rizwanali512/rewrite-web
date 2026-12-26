@@ -2,6 +2,7 @@
 import { memo, useEffect, useRef, useState } from "react";
 import Icon from "@/components/Icon";
 import Logo from "@/components/Logo";
+import ModKey from "@/components/ModKey";
 import { useInView } from "@/lib/useInView";
 import { useReducedMotion } from "@/lib/useReducedMotion";
 import { isReplacePressed, PANEL_TONES, phaseAt, SAMPLES, TICK_MS, TICKS, type Phase, type Sample } from "./demo";
@@ -380,7 +381,7 @@ export default function DemoWindow() {
       </div>
       {phase === "keys" && (
         <div className={`pop dkeys ${s.keys}`} data-app={i} aria-hidden="true">
-          <span>Cmd</span>
+          <span><ModKey /></span>
           <span>Shift</span>
           <span>Space</span>
         </div>

@@ -7,7 +7,7 @@ const ITEMS = [
   { q: "Which apps does it work in?", a: "Any app where you can select text: email, chat, docs, browsers and notes. If you can copy it, Rewrite can rewrite it." },
   { q: "Do you store what I write?", a: "No. Your text is sent securely only to create the rewrite, then discarded." },
   { q: "Do I need a ChatGPT or other AI account?", a: "No. Everything is included. Just sign in with your email." },
-  { q: "Is it on Windows and Linux?", a: "Rewrite is on Mac now. Windows is next, then Linux." },
+  { q: "Which platforms does it work on?", a: "macOS and Windows now. Linux is coming." },
   { q: "Which languages work?", a: "English is best supported. Roman Urdu and Urdu work well, and most major languages work too." },
 ];
 

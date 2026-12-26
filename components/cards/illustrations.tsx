@@ -1,5 +1,6 @@
 import { useId } from "react";
 import Logo from "@/components/Logo";
+import ModKey from "@/components/ModKey";
 import s from "./illustrations.module.css";
 
 /** Three stacked glass cards. */
@@ -42,7 +43,7 @@ export function OrbArt() {
   );
 }
 
-/** Big Space key with Cmd and Shift. */
+/** Big Space key with Cmd (or Ctrl) and Shift. */
 export function KeysArt() {
   return (
     <div className={s.keys}>
@@ -51,7 +52,7 @@ export function KeysArt() {
         <span className="grad">Space</span>
       </div>
       <div className={s.small}>
-        <span>Cmd</span>
+        <span><ModKey /></span>
         <span>Shift</span>
       </div>
     </div>

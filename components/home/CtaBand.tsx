@@ -1,6 +1,5 @@
-import Icon from "@/components/Icon";
+import DownloadButton from "@/components/DownloadButton";
 import Logo from "@/components/Logo";
-import { DOWNLOAD } from "@/lib/config";
 import s from "./CtaBand.module.css";
 
 export default function CtaBand() {
@@ -18,10 +17,7 @@ export default function CtaBand() {
         <span className="grad">one shortcut away.</span>
       </h2>
       <p className={`reveal ${s.sub}`}>Free to start. Set up in under a minute.</p>
-      <a href={DOWNLOAD.mac} className={`btn btn-lg btn-brand reveal ${s.cta}`}>
-        <Icon name="download" />
-        Download for Mac
-      </a>
+      <DownloadButton className={`reveal ${s.cta}`} />
     </section>
   );
 }

@@ -1,5 +1,6 @@
 import ShowcaseCard from "@/components/cards/ShowcaseCard";
 import { ChatArt, KeysArt, LockArt, LogoArt, OrbArt, VersionsArt } from "@/components/cards/illustrations";
+import ModKey from "@/components/ModKey";
 import { ROUTES } from "@/lib/config";
 import s from "./FeatureCards.module.css";
 
@@ -19,7 +20,7 @@ export default function FeatureCards() {
         <ShowcaseCard background="var(--pinkblue)" figure="9+" suffix="tones" text="Tones built in, from Professional to Funny, plus custom tones that sound like you." href={ROUTES.pricing} label="Explore tones">
           <OrbArt />
         </ShowcaseCard>
-        <ShowcaseCard dark background="radial-gradient(80% 60% at 70% 80%, rgba(91,59,245,0.35), transparent 70%), var(--card-dark)" figure="1" suffix="shortcut" text="Shortcut for every app on your Mac: Cmd + Shift + Space. Hands stay on the keyboard." href={ROUTES.download} label="Get the app">
+        <ShowcaseCard dark background="radial-gradient(80% 60% at 70% 80%, rgba(91,59,245,0.35), transparent 70%), var(--card-dark)" figure="1" suffix="shortcut" text={<>Shortcut for every app: <ModKey /> + Shift + Space. Hands stay on the keyboard.</>} href={ROUTES.download} label="Get the app">
           <KeysArt />
         </ShowcaseCard>
         <ShowcaseCard background="var(--lavender)" figure="∞" suffix="on Pro" text="Rewrites on Pro, with the best quality model and your own instructions." href={ROUTES.pricing} label="See Pro">

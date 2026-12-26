@@ -10,7 +10,7 @@ import s from "./page.module.css";
 export const metadata = pageMetadata(
   ROUTES.download,
   "Download Rewrite",
-  "Get Rewrite for Mac. Free to download, 20 rewrites a day included, no card needed. Windows and Linux are next.",
+  "Get Rewrite for Mac and Windows. Free to download, 20 rewrites a day included, no card needed. Linux is next.",
 );
 
 export default function Download() {
@@ -29,7 +29,7 @@ export default function Download() {
             <h1 className={`rise d1 page-h1 ${s.h1}`}>
               Get Rewrite
               <br />
-              <span className="grad">for Mac.</span>
+              <span className="grad">for Mac and Windows.</span>
             </h1>
             <p className={`rise d2 page-lead ${s.lead}`}>Free to download. 20 rewrites a day included, no card needed.</p>
           </div>
@@ -37,19 +37,33 @@ export default function Download() {
             <div className={s.app}>
               <Logo size={56} variant="icon" />
               <span>
-                <span className={s.name}>Rewrite for macOS</span>
+                <span className={s.name}>Rewrite for Mac and Windows</span>
               </span>
             </div>
-            <a className={`btn ${s.mac}`} href={DOWNLOAD.mac}>
-              <Icon name="laptop" size={20} weight={2.2} />
-              Download for Mac
-            </a>
-            <div className={s.meta}>
-              <p>
-                Version {DOWNLOAD.version} · macOS {DOWNLOAD.minMacOS}+ · Apple Silicon &amp; Intel
-              </p>
-              <a href={DOWNLOAD.checksum}>SHA-256</a>
+            <div className={s.platforms}>
+              <div className={s.platform}>
+                <a className={`btn ${s.get}`} href={DOWNLOAD.mac}>
+                  <Icon name="laptop" size={20} weight={2.2} />
+                  Download for Mac
+                </a>
+                <p>
+                  Version {DOWNLOAD.version} · macOS&nbsp;{DOWNLOAD.minMacOS}+ · Apple Silicon &amp; Intel
+                </p>
+                <a className={s.sha} href={DOWNLOAD.checksum}>
+                  SHA-256
+                </a>
+              </div>
+              <div className={s.platform}>
+                <a className={`btn ${s.get}`} href={DOWNLOAD.windows}>
+                  <Icon name="windows" size={20} />
+                  Download for Windows
+                </a>
+                <p>Version {DOWNLOAD.windowsVersion} · Windows 10/11 (64-bit)</p>
+              </div>
             </div>
+            <p className={s.note}>
+              Windows may show a SmartScreen warning for new apps: click More info <span className={s.sys}>→</span> Run anyway.
+            </p>
           </div>
         </div>
       </section>

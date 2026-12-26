@@ -30,8 +30,10 @@ const RELEASES = "https://github.com/rizwanali512/rewrite-releases/releases/late
 export const DOWNLOAD = {
   version: "0.1.0",
   minMacOS: "11",
-  /** One file for Apple Silicon and Intel. Always points at the newest release, so only `version` changes. */
+  /** One file for Apple Silicon and Intel. Always points at the newest release, so only the version strings change. */
   mac: `${RELEASES}/download/Rewrite-universal.dmg`,
+  windowsVersion: "0.1.0",
+  windows: `${RELEASES}/download/Rewrite-setup.exe`,
   /** The release page, which lists the file's SHA-256 checksum. */
   checksum: RELEASES,
 } as const;

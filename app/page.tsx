@@ -12,7 +12,7 @@ import { pageMetadata } from "@/lib/metadata";
 export const metadata = pageMetadata(
   ROUTES.home,
   "Rewrite: write it rough, send it right",
-  "Select any text, press one shortcut, and pick from three better versions in the tone you need. Works in every app on your Mac.",
+  "Select any text, press one shortcut, and pick from three better versions in the tone you need. Works in every app on Mac and Windows.",
 );
 
 export default function Home() {

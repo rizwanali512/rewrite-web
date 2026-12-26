@@ -1,6 +1,7 @@
+import DownloadButton from "@/components/DownloadButton";
 import Link from "@/components/Link";
 import Icon, { Check } from "@/components/Icon";
-import { DOWNLOAD, ROUTES } from "@/lib/config";
+import { ROUTES } from "@/lib/config";
 import DemoWindow from "./DemoWindow";
 import SideLines from "./SideLines";
 import s from "./Hero.module.css";
@@ -38,7 +39,7 @@ export default function Hero() {
       <div className={s.content}>
         <Link href={ROUTES.download} className={`rise ${s.news}`}>
           <span className={`pulse ${s.new}`}>NEW</span>
-          Now on Mac · Windows is next
+          Now on Mac and Windows
           <Icon name="arrow" />
         </Link>
         <h1 className={s.h1}>
@@ -60,13 +61,10 @@ export default function Hero() {
         </h1>
         <p className={`rise d2 ${s.lead}`}>
           Select any text, press one shortcut, and pick from three better versions in the tone you need. Works in every app
-          on your Mac.
+          on Mac and Windows.
         </p>
         <div className={`rise d3 ${s.actions}`}>
-          <a href={DOWNLOAD.mac} className="btn btn-lg btn-brand">
-            <Icon name="download" />
-            Download for Mac
-          </a>
+          <DownloadButton />
           <Link href={ROUTES.pricing} className={`btn btn-lg ${s.secondary}`}>
             See pricing
             <Icon name="arrow" />

@@ -26,6 +26,14 @@ const SHAPES = {
       <path d="M2 19h20" />
     </>
   ),
+  windows: (
+    <g fill="currentColor" stroke="none">
+      <rect x="3" y="3" width="8.4" height="8.4" />
+      <rect x="12.6" y="3" width="8.4" height="8.4" />
+      <rect x="3" y="12.6" width="8.4" height="8.4" />
+      <rect x="12.6" y="12.6" width="8.4" height="8.4" />
+    </g>
+  ),
   mail: (
     <>
       <rect x="3" y="5" width="18" height="14" rx="3" />
