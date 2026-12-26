@@ -20,7 +20,7 @@
 @font-face { font-family: Symbols; src: local("Lucida Grande Bold"), local("LucidaGrande-Bold"), local("Arial Bold"), local("Arial-BoldMT"); unicode-range: U+2190-21FF; }
 
 /* Base. Boxes stay content-box, like the design. */
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; overflow-x: clip; }
 body { margin: 0; background: #FFFFFF; font-family: var(--text); color: var(--ink); overflow-x: clip; }
 main { display: block; outline: none; }
 :where(a) { color: #1F1F24; }

@@ -1,11 +1,12 @@
-.header { position: sticky; top: 0; z-index: 30; background: rgba(251,250,255,0.7); backdrop-filter: blur(18px) saturate(1.4); border-bottom: 1px solid rgba(91,59,245,0.08); }
+/* Sized to the screen, not the page, so the button stays visible even if something makes the page too wide. */
+.header { position: sticky; top: 0; left: 0; width: 100%; max-width: 100vw; z-index: 30; background: rgba(251,250,255,0.7); backdrop-filter: blur(18px) saturate(1.4); border-bottom: 1px solid rgba(91,59,245,0.08); }
 .inner { max-width: 1240px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .brand { display: flex; align-items: center; gap: 8px; text-decoration: none; }
 .name { font-family: var(--head); font-size: 23px; font-weight: 800; letter-spacing: -0.02em; }
 .nav { display: flex; gap: 2px; flex-wrap: wrap; }
 .link { padding: 10px 14px; border-radius: 12px; font-size: 15px; font-weight: 500; text-decoration: none; color: #4B5160; }
 .link[aria-current] { font-weight: 600; color: #1F1F24; }
-.download { height: 44px; padding: 0 18px; border-radius: 13px; background: #14141A; color: #FFFFFF; display: flex; align-items: center; gap: 8px; font-size: 15px; }
+.download { flex-shrink: 0; white-space: nowrap; height: 44px; padding: 0 18px; border-radius: 13px; background: #14141A; color: #FFFFFF; display: flex; align-items: center; gap: 8px; font-size: 15px; }
 
 @media (max-width: 1024px), (pointer: coarse) {
   .brand { min-height: 44px; }
