@@ -39,7 +39,7 @@ export default function Pricing() {
         </h1>
         <p className={`rise d2 page-lead ${s.lead}`}>Start free. Upgrade when Rewrite becomes part of your day.</p>
       </PlanCards>
-      <p className={s.fine}>Lower prices in some countries are shown at checkout. *Fair use applies.</p>
+      <p className={s.fine}>Local prices and taxes are shown at checkout. *Fair use applies.</p>
 
       <section className={s.adds}>
         <h2 className={`reveal h2 ${s.addsTitle}`}>What Pro adds</h2>
@@ -50,7 +50,7 @@ export default function Pricing() {
           <ShowcaseCard background="var(--pinkblue)" figure="Yours" text="Custom tones: save how you like to sound and use it anywhere with one shortcut." href={ROUTES.download} label="Get Pro">
             <OrbArt />
           </ShowcaseCard>
-          <ShowcaseCard background="var(--cream)" figure={PRICES.yearlySaving} suffix="saved" text={`Saved when you pay yearly: ${PRICES.yearly} a year instead of ${PRICES.twelveMonths}.`} href={ROUTES.download} label="Get Pro yearly">
+          <ShowcaseCard background="var(--cream)" figure={PRICES.monthly} suffix="a month" text="Less than a coffee. Cancel anytime." href={ROUTES.download} label="Get Pro">
             <CoinsArt />
           </ShowcaseCard>
         </div>

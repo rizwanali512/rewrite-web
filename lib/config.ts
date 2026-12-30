@@ -7,12 +7,9 @@ export const API_BASE = process.env.NEXT_PUBLIC_API_BASE ?? "https://api.rewrite
 
 export const PRICES = {
   free: "$0",
-  monthly: "$5",
-  yearly: "$39",
-  /** Yearly price per month, and twelve monthly payments, for the comparison copy. */
-  yearlyPerMonth: "$3.25",
-  twelveMonths: "$60",
-  yearlySaving: "35%",
+  monthly: "$3",
+  /** Exactly 12 × monthly: the pricing page says so, and there is no yearly discount. */
+  yearly: "$36",
 } as const;
 
 // Public: shown on /contact and the legal pages.

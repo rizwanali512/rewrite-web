@@ -14,7 +14,6 @@
 .price { margin: 0; display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
 .amount { font-family: var(--head); font-size: 60px; font-weight: 800; letter-spacing: -0.02em; }
 .per { font-size: 16px; color: #3A3F4B; }
-.save { background: #1A7F37; }
 .note { margin: 0; font-size: 15px; color: #3A3F4B; }
 .pro .per, .pro .note { color: #C9CBD3; }
 .list { gap: 12px; }

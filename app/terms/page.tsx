@@ -7,7 +7,7 @@ export const metadata = pageMetadata(ROUTES.terms, "Terms of Service · Rewrite"
 
 export default function Terms() {
   return (
-    <LegalPage title="Terms of" accent="Service" updated="25 December 2026">
+    <LegalPage title="Terms of" accent="Service" updated="31 December 2026">
       <p>These terms apply to the Rewrite desktop app, the website rewrite.devtooldock.com and the Rewrite service (together, “Rewrite”). Rewrite is provided by <strong>{LEGAL_NAME}</strong> (“we”, “us”). By using Rewrite you agree to these terms.</p>
 
       <Callout><strong>Payments.</strong> Our order process is conducted by our online reseller <strong>Paddle.com</strong>. Paddle.com is the Merchant of Record for all our orders. Paddle provides all customer service inquiries and handles returns.</Callout>
