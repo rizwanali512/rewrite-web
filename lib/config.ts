@@ -5,6 +5,19 @@ export const SITE_URL = "https://rewrite.devtooldock.com";
 /** Override locally with NEXT_PUBLIC_API_BASE in .env.local, e.g. http://localhost:8787 */
 export const API_BASE = process.env.NEXT_PUBLIC_API_BASE ?? "https://api.rewrite.devtooldock.com";
 
+/** Paddle Billing. Public values, set in Vercel; see .env.example. */
+export const PADDLE = {
+  env: process.env.NEXT_PUBLIC_PADDLE_ENV === "production" ? "production" : "sandbox",
+  token: process.env.NEXT_PUBLIC_PADDLE_CLIENT_TOKEN ?? "",
+  prices: {
+    monthly: process.env.NEXT_PUBLIC_PADDLE_PRICE_MONTHLY ?? "",
+    yearly: process.env.NEXT_PUBLIC_PADDLE_PRICE_YEARLY ?? "",
+  },
+} as const;
+/** Without price ids there is nothing to sell yet, so "Get Pro" links to /download. */
+export const CHECKOUT_READY = Boolean(PADDLE.prices.monthly && PADDLE.prices.yearly);
+
+/** What the pages show first. Paddle then replaces Pro's prices with the visitor's local ones. */
 export const PRICES = {
   free: "$0",
   monthly: "$3",
@@ -49,4 +62,7 @@ export const ROUTES = {
   terms: "/terms/",
   privacy: "/privacy/",
   refund: "/refund/",
+  // Not indexed. /pay is Paddle's default payment link; the desktop app opens it.
+  pay: "/pay/",
+  thanks: "/thanks/",
 } as const;

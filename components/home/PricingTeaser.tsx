@@ -1,6 +1,8 @@
 import Link from "@/components/Link";
+import BuyPro from "@/components/checkout/BuyPro";
 import Icon, { Check } from "@/components/Icon";
 import { PRICES, ROUTES } from "@/lib/config";
+import { TeaserPrice } from "@/components/pricing/ProPrice";
 import s from "./PricingTeaser.module.css";
 
 export default function PricingTeaser() {
@@ -31,17 +33,15 @@ export default function PricingTeaser() {
           <h3 className={s.name}>
             Pro<span className={`pill ${s.popular}`}>POPULAR</span>
           </h3>
-          <p className={s.price}>
-            <span>{PRICES.monthly}</span>
-            <span>/ month · or {PRICES.yearly} / year</span>
-          </p>
+          <TeaserPrice className={s.price} />
           <ul className="checks">
             <li><Check color="#B9A6FF" />Unlimited rewrites (fair use)</li>
             <li><Check color="#B9A6FF" />Custom tones and best quality model</li>
           </ul>
-          <Link href={ROUTES.pricing} className={`btn btn-brand ${s.cta}`}>
-            Compare plans
-            <Icon name="arrow" />
+          <BuyPro interval="monthly" className={s.cta} />
+          <Link href={ROUTES.pricing} className={s.compare}>
+            Compare plans, or pay yearly
+            <Icon name="arrow" size={16} />
           </Link>
         </div>
       </div>

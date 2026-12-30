@@ -13,6 +13,7 @@
 .price span:last-child { color: #6B7380; }
 .pro .price span:last-child { color: #C9CBD3; }
 .cta { margin-top: auto; height: 54px; border-radius: 15px; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 17px; }
+.compare { align-self: center; min-height: 44px; display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; color: #FFFFFF; }
 .ctaFree { background: #FFFFFF; border: 1px solid #E6E0FF; }
 
 @media (max-width: 480px) { .plan { padding: 26px; flex-basis: 260px; } }

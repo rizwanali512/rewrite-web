@@ -1,21 +1,23 @@
 "use client";
 import Link from "@/components/Link";
-import { useState, type ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
+import BuyPro from "@/components/checkout/BuyPro";
 import { Check } from "@/components/Icon";
 import { PRICES, ROUTES } from "@/lib/config";
+import { usePrices } from "@/lib/usePrices";
 import s from "./PlanCards.module.css";
 
 const PERIODS = ["Monthly", "Yearly"] as const;
 
-const PRO = {
-  Monthly: { price: PRICES.monthly, per: "/ month", note: "Billed monthly. Switch to yearly any time." },
-  Yearly: { price: PRICES.yearly, per: "/ year", note: `Billed once a year. Works out to ${PRICES.yearlyPerMonth} a month.` },
-};
-
 /** The hero's billing toggle and the two plans under it. `children` is the hero's static content. */
 export default function PlanCards({ children }: { children: ReactNode }) {
   const [period, setPeriod] = useState<(typeof PERIODS)[number]>("Yearly");
-  const pro = PRO[period];
+  const plans = useRef<HTMLElement>(null);
+  const prices = usePrices(plans);
+  const pro =
+    period === "Monthly"
+      ? { price: prices.monthly, per: "/ month", note: "Billed monthly. Switch to yearly any time." }
+      : { price: prices.yearly, per: "/ year", note: `Billed once a year. Works out to ${prices.yearlyPerMonth} a month.` };
   return (
     <>
       <section className={`page-hero page-hero-center ${s.hero}`}>
@@ -29,7 +31,7 @@ export default function PlanCards({ children }: { children: ReactNode }) {
         </div>
       </section>
 
-      <section className={s.plans} aria-label="Plans">
+      <section ref={plans} id="plans" className={s.plans} aria-label="Plans">
         <div className={`scard rise d3 ${s.plan} ${s.free}`}>
           <h2 className={s.name}>Free</h2>
           <p className={s.price}>
@@ -54,7 +56,7 @@ export default function PlanCards({ children }: { children: ReactNode }) {
           <p className={s.price} aria-live="polite">
             <span className={`pop ${s.amount}`}>{pro.price}</span>
             <span className={s.per}>{pro.per}</span>
-            {period === "Yearly" && <span className={`pill ${s.save}`}>{PRICES.yearlyFreeMonths} MONTHS FREE</span>}
+            {period === "Yearly" && prices.freeMonths > 1 && <span className={`pill ${s.save}`}>{prices.freeMonths} MONTHS FREE</span>}
           </p>
           <p className={s.note}>{pro.note}</p>
           <ul className={`checks ${s.list}`}>
@@ -63,9 +65,7 @@ export default function PlanCards({ children }: { children: ReactNode }) {
             <li><Check color="#7EE2A0" />Best quality model</li>
             <li><Check color="#7EE2A0" />Priority support</li>
           </ul>
-          <Link href={ROUTES.download} className={`btn btn-brand ${s.cta}`}>
-            Get Pro
-          </Link>
+          <BuyPro interval={period === "Monthly" ? "monthly" : "yearly"} className={s.cta} />
         </div>
       </section>
     </>

@@ -4,6 +4,7 @@ import { CoinsArt, LogoArt, OrbArt } from "@/components/cards/illustrations";
 import SideLines from "@/components/home/SideLines";
 import CompareTable from "@/components/pricing/CompareTable";
 import PlanCards from "@/components/pricing/PlanCards";
+import { YearlySaving } from "@/components/pricing/ProPrice";
 import { PRICES, ROUTES } from "@/lib/config";
 import { pageMetadata } from "@/lib/metadata";
 import s from "./page.module.css";
@@ -44,13 +45,13 @@ export default function Pricing() {
       <section className={s.adds}>
         <h2 className={`reveal h2 ${s.addsTitle}`}>What Pro adds</h2>
         <div className="card-grid">
-          <ShowcaseCard background="var(--lavender)" figure="∞" suffix="rewrites" text="Rewrites a day on Pro, with the best quality model behind every version." href={ROUTES.download} label="Get Pro">
+          <ShowcaseCard background="var(--lavender)" figure="∞" suffix="rewrites" text="Rewrites a day on Pro, with the best quality model behind every version." href="#plans" label="Get Pro">
             <LogoArt />
           </ShowcaseCard>
-          <ShowcaseCard background="var(--pinkblue)" figure="Yours" text="Custom tones: save how you like to sound and use it anywhere with one shortcut." href={ROUTES.download} label="Get Pro">
+          <ShowcaseCard background="var(--pinkblue)" figure="Yours" text="Custom tones: save how you like to sound and use it anywhere with one shortcut." href="#plans" label="Get Pro">
             <OrbArt />
           </ShowcaseCard>
-          <ShowcaseCard background="var(--cream)" figure={PRICES.yearlyFreeMonths} suffix="months free" text={`Pay yearly: ${PRICES.yearly} a year instead of ${PRICES.twelveMonths}.`} href={ROUTES.download} label="Get Pro yearly">
+          <ShowcaseCard background="var(--cream)" figure={PRICES.yearlyFreeMonths} suffix="months free" text={<YearlySaving />} href="#plans" label="Get Pro yearly">
             <CoinsArt />
           </ShowcaseCard>
         </div>

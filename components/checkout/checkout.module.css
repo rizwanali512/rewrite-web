@@ -1,0 +1,28 @@
+.buy { margin-top: auto; display: flex; flex-direction: column; gap: 12px; }
+.buy p { margin: 0; }
+.buy button { width: 100%; margin: 0; border: 0; }
+.buy button:disabled { cursor: progress; opacity: 0.85; }
+.email { font-size: 14px; line-height: 1.5; color: #FFFFFF; }
+.error { font-size: 14px; color: #FFB3C7; }
+.secure { font-size: 13px; color: #C9CBD3; text-align: center; }
+.secure a { display: inline-block; padding: 4px 0; color: #FFFFFF; }
+.spinner { width: 18px; height: 18px; margin-right: 10px; box-sizing: border-box; border-radius: 50%; border: 2.5px solid rgba(255,255,255,0.4); border-top-color: #FFFFFF; animation: spin .8s linear infinite; }
+
+/* /pay and /thanks */
+.hero { min-height: 420px; justify-content: center; }
+.hero > * { position: relative; }
+.hero > :first-child, .hero > :nth-child(2) { position: absolute; }
+.h1 { font-size: clamp(38px, 5.4vw, 72px); }
+.hero .lead { max-width: 520px; margin-left: auto; margin-right: auto; }
+.actions { margin-top: 32px; display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+.actions button { border: 0; }
+.second { background: rgba(255,255,255,0.85); color: #1F1F24; }
+.wait { width: 30px; height: 30px; margin-top: 30px; box-sizing: border-box; border-radius: 50%; border: 3px solid rgba(91,59,245,0.2); border-top-color: #5B3BF5; animation: spin .8s linear infinite; }
+.foot { margin: 34px 0 0; font-size: 14px; color: #3A3F4B; }
+.foot a { display: inline-block; padding: 4px 0; }
+.steps { list-style: none; max-width: 1080px; margin: 0 auto; padding: 60px 24px 110px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 18px; }
+.step { min-width: 0; border-radius: 26px; padding: 28px; display: flex; flex-direction: column; gap: 14px; }
+.step h2 { margin: 0; font-family: var(--head); font-size: 24px; font-weight: 800; }
+.step p { margin: 0; font-size: 15px; line-height: 1.55; color: var(--body-on-pastel); }
+.no { font-family: var(--head); font-size: 56px; line-height: 1; font-weight: 600; letter-spacing: -0.04em; }
+@media (max-width: 480px) { .steps { padding: 40px 18px 84px; } }
