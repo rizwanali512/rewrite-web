@@ -9,7 +9,7 @@ const PERIODS = ["Monthly", "Yearly"] as const;
 
 const PRO = {
   Monthly: { price: PRICES.monthly, per: "/ month", note: "Billed monthly. Switch to yearly any time." },
-  Yearly: { price: PRICES.yearly, per: "/ year", note: `Billed once a year. Works out to ${PRICES.monthly} a month.` },
+  Yearly: { price: PRICES.yearly, per: "/ year", note: `Billed once a year. Works out to ${PRICES.yearlyPerMonth} a month.` },
 };
 
 /** The hero's billing toggle and the two plans under it. `children` is the hero's static content. */
@@ -54,6 +54,7 @@ export default function PlanCards({ children }: { children: ReactNode }) {
           <p className={s.price} aria-live="polite">
             <span className={`pop ${s.amount}`}>{pro.price}</span>
             <span className={s.per}>{pro.per}</span>
+            {period === "Yearly" && <span className={`pill ${s.save}`}>{PRICES.yearlyFreeMonths} MONTHS FREE</span>}
           </p>
           <p className={s.note}>{pro.note}</p>
           <ul className={`checks ${s.list}`}>

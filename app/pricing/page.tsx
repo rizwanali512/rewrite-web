@@ -50,7 +50,7 @@ export default function Pricing() {
           <ShowcaseCard background="var(--pinkblue)" figure="Yours" text="Custom tones: save how you like to sound and use it anywhere with one shortcut." href={ROUTES.download} label="Get Pro">
             <OrbArt />
           </ShowcaseCard>
-          <ShowcaseCard background="var(--cream)" figure={PRICES.monthly} suffix="a month" text="Less than a coffee. Cancel anytime." href={ROUTES.download} label="Get Pro">
+          <ShowcaseCard background="var(--cream)" figure={PRICES.yearlyFreeMonths} suffix="months free" text={`Pay yearly: ${PRICES.yearly} a year instead of ${PRICES.twelveMonths}.`} href={ROUTES.download} label="Get Pro yearly">
             <CoinsArt />
           </ShowcaseCard>
         </div>
