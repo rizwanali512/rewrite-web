@@ -17,7 +17,7 @@ export const PADDLE = {
 /** Without price ids there is nothing to sell yet, so "Get Pro" links to /download. */
 export const CHECKOUT_READY = Boolean(PADDLE.prices.monthly && PADDLE.prices.yearly);
 
-/** What the pages show first. Paddle then replaces Pro's prices with the visitor's local ones. */
+/** What the pages show first. Our API then supplies Pro's prices for the visitor's country (lib/usePrices.ts). */
 export const PRICES = {
   free: "$0",
   monthly: "$3",

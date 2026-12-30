@@ -33,7 +33,9 @@ export default function Privacy() {
 
       <h2>Cookies and Paddle’s scripts</h2>
       <p>Our website itself does not use advertising or tracking cookies.</p>
-      <p>Our checkout, and the parts of our website that show prices in your local currency, load scripts from Paddle.com and its ProfitWell/Retain service. These scripts may set their own cookies and collect data, such as your IP address, to show local prices, process payments and prevent fraud. Paddle handles this data under its own privacy policy: <a href="https://www.paddle.com/legal/privacy" rel="noopener">paddle.com/legal/privacy</a>.</p>
+      <p>Scripts from Paddle.com and its ProfitWell/Retain service load only when you start a checkout: when you click “Get Pro” or open a payment link from the app. These scripts may set their own cookies and collect data, such as your IP address, to process payments and prevent fraud. Paddle handles this data under its own privacy policy: <a href="https://www.paddle.com/legal/privacy" rel="noopener">paddle.com/legal/privacy</a>.</p>
+
+      <p>To show the price for your country, our server sends your IP address to Paddle, which tells us the country. This loads no Paddle script and sets no cookies.</p>
 
       <h2>How long we keep data</h2>
       <p>We keep your account data while your account exists. If you ask us to delete your account, we delete your account data within 30 days, except records we must keep by law (Paddle keeps transaction records as the seller).</p>

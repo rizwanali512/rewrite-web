@@ -1,55 +1,42 @@
 "use client";
 import { useEffect, useSyncExternalStore, type RefObject } from "react";
-import { CHECKOUT_READY, PADDLE, PRICES } from "./config";
-import { getPaddle } from "./paddle";
+import { API_BASE, PRICES } from "./config";
 
-export interface ProPrices {
+interface ProPrices {
   monthly: string;
   yearly: string;
   /** The yearly price per month, and twelve monthly payments. */
   yearlyPerMonth: string;
   twelveMonths: string;
-  /** Whole months saved by paying yearly; 0 when that wouldn't be a true claim. */
-  freeMonths: number;
 }
 
-const DEFAULTS: ProPrices = { ...PRICES, freeMonths: Number(PRICES.yearlyFreeMonths) };
+interface Answer {
+  currency: string;
+  monthly: { amount: number };
+  yearly: { amount: number };
+}
 
-let current = DEFAULTS;
+let current: ProPrices = PRICES;
 let requested = false;
 const subscribers = new Set<() => void>();
 
-/** Where Paddle adds tax on top of the price. Everywhere else the price includes it. */
-const TAX_ON_TOP = ["US", "CA"];
-
+/** Asks our API for the price in the visitor's country. Throws when there is no usable answer. */
 async function localize() {
-  const paddle = await getPaddle();
-  const ids = [PADDLE.prices.monthly, PADDLE.prices.yearly];
-  const { data } = await paddle.PricePreview({ items: ids.map((priceId) => ({ priceId, quantity: 1 })) });
+  const res = await fetch(`${API_BASE}/v1/billing/prices`, { signal: AbortSignal.timeout(10_000) });
+  if (!res.ok) throw new Error(`Prices: ${res.status}`);
+  const { currency, monthly, yearly } = (await res.json()) as Answer;
 
-  const money = new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency: data.currencyCode,
-    trailingZeroDisplay: "stripIfInteger",
-  });
-  const digits = money.resolvedOptions().maximumFractionDigits ?? 2;
-  const onTop = TAX_ON_TOP.includes(data.address?.countryCode ?? "US");
-  const [monthly, yearly] = ids.map((id) => {
-    const totals = data.details.lineItems.find((l) => l.price.id === id)?.unitTotals;
-    const amount = Number(onTop ? totals?.subtotal : totals?.total) / 10 ** digits;
-    if (!(amount > 0)) throw new Error("Price missing from preview");
-    return amount;
-  });
+  // The page promises "N months free" for paying yearly. Prices that break the promise mean the catalog is
+  // set up wrong, so keep the defaults. Converted currencies are rounded: allow a little slack.
+  const freeMonths = 12 - yearly.amount / monthly.amount;
+  if (!(Math.abs(freeMonths - Number(PRICES.yearlyFreeMonths)) < 0.15)) throw new Error("Prices: unexpected ratio");
 
-  // Converted currencies are rounded, so allow a little slack.
-  const saved = 12 - yearly / monthly;
-  const whole = Math.round(saved);
+  const money = new Intl.NumberFormat("en-US", { style: "currency", currency, trailingZeroDisplay: "stripIfInteger" });
   current = {
-    monthly: money.format(monthly),
-    yearly: money.format(yearly),
-    yearlyPerMonth: money.format(yearly / 12),
-    twelveMonths: money.format(monthly * 12),
-    freeMonths: whole > 0 && Math.abs(saved - whole) < 0.15 ? whole : 0,
+    monthly: money.format(monthly.amount),
+    yearly: money.format(yearly.amount),
+    yearlyPerMonth: money.format(yearly.amount / 12),
+    twelveMonths: money.format(monthly.amount * 12),
   };
   subscribers.forEach((fn) => fn());
 }
@@ -60,13 +47,13 @@ const subscribe = (fn: () => void) => {
 };
 
 /**
- * Pro's prices: the ones in lib/config.ts first, then the visitor's local ones from Paddle. Paddle.js is
- * only loaded once `section` is on screen; without `section` this just follows what another component loads.
+ * Pro's prices: the ones in lib/config.ts first, then the visitor's local ones once `section` is on screen.
+ * Without `section` this just follows what another component loads.
  */
 export function usePrices(section?: RefObject<Element | null>): ProPrices {
   useEffect(() => {
     const el = section?.current;
-    if (!el || requested || !CHECKOUT_READY) return;
+    if (!el || requested) return;
     const io = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return;
       io.disconnect();
@@ -78,5 +65,5 @@ export function usePrices(section?: RefObject<Element | null>): ProPrices {
     io.observe(el);
     return () => io.disconnect();
   }, [section]);
-  return useSyncExternalStore(subscribe, () => current, () => DEFAULTS);
+  return useSyncExternalStore(subscribe, () => current, () => PRICES);
 }

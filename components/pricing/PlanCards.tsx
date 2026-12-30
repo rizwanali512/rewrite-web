@@ -56,7 +56,7 @@ export default function PlanCards({ children }: { children: ReactNode }) {
           <p className={s.price} aria-live="polite">
             <span className={`pop ${s.amount}`}>{pro.price}</span>
             <span className={s.per}>{pro.per}</span>
-            {period === "Yearly" && prices.freeMonths > 1 && <span className={`pill ${s.save}`}>{prices.freeMonths} MONTHS FREE</span>}
+            {period === "Yearly" && <span className={`pill ${s.save}`}>{PRICES.yearlyFreeMonths} MONTHS FREE</span>}
           </p>
           <p className={s.note}>{pro.note}</p>
           <ul className={`checks ${s.list}`}>
