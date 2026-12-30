@@ -6,7 +6,7 @@ export const metadata = pageMetadata(ROUTES.privacy, "Privacy Policy · Rewrite"
 
 export default function Privacy() {
   return (
-    <LegalPage title="Privacy" accent="Policy" updated="25 December 2026">
+    <LegalPage title="Privacy" accent="Policy" updated="31 December 2026">
       <p>This policy explains what data Rewrite collects and why. Rewrite is provided by <strong>{LEGAL_NAME}</strong>, who is responsible for your data. Contact: <SupportEmail />.</p>
 
       <h2>What we collect</h2>
@@ -31,8 +31,9 @@ export default function Privacy() {
       </ul>
       <p>We do not sell your data or use it for advertising.</p>
 
-      <h2>Cookies</h2>
-      <p>Our website does not use advertising or tracking cookies. Paddle’s checkout may use cookies that are necessary to process your payment securely.</p>
+      <h2>Cookies and Paddle’s scripts</h2>
+      <p>Our website itself does not use advertising or tracking cookies.</p>
+      <p>Our checkout, and the parts of our website that show prices in your local currency, load scripts from Paddle.com and its ProfitWell/Retain service. These scripts may set their own cookies and collect data, such as your IP address, to show local prices, process payments and prevent fraud. Paddle handles this data under its own privacy policy: <a href="https://www.paddle.com/legal/privacy" rel="noopener">paddle.com/legal/privacy</a>.</p>
 
       <h2>How long we keep data</h2>
       <p>We keep your account data while your account exists. If you ask us to delete your account, we delete your account data within 30 days, except records we must keep by law (Paddle keeps transaction records as the seller).</p>
